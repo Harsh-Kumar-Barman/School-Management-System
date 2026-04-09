@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  :root {
+    --background: 240 10% 95%; /* Light Gray-Blue */
+    --foreground: 222 47% 11%;
+    --primary: 240 59% 61%; /* Beautiful Blue */
+    --primary-foreground: 210 40% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 240 59% 61%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%; /* Deep Dark Blue */
+    --foreground: 210 40% 98%;
+    --primary: 240 59% 61%;
+    --primary-foreground: 210 40% 98%;
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 98%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 240 59% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground tracking-tight font-sans antialiased;
+  }
+}
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import { BookOpen, Eye, EyeOff } from 'lucide-react';
+import api from '../services/api';
 
 const Register = () => {
   const [username, setUsername] = useState('');
@@ -15,13 +16,13 @@ const Register = () => {
     e.preventDefault();
     setError('');
     setLoading(true);
-    
+
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/register', {
+      const res = await api.post('/auth/register', {
         username,
         password
       });
-      // Optionally login directly
+
       localStorage.setItem('token', res.data.token);
       localStorage.setItem('username', res.data.username);
       navigate('/');
